@@ -14,8 +14,8 @@ Proyecto independiente para practicar widgets con Jetpack Glance. La guía del p
 
 ## Estado
 
-La parte guiada y la versión ampliada compilaron con `assembleDebug`. La parte guiada quedó marcada con el tag `guiada` y se guardó una APK local para sus evidencias.
+La parte guiada y la versión ampliada compilaron con `assembleDebug`. La parte guiada quedó marcada con el tag `guiada` y se guardó una APK local para sus evidencias. La última compilación de la versión ampliada terminó correctamente.
 
-La versión ampliada incluye dos vistas y dos widgets. El widget final muestra una oportunidad de ejemplo local y permite abrir la lista y cambiar su estado. La compilación no comprueba su funcionamiento en el emulador.
+La versión ampliada incluye dos vistas y dos widgets. En el emulador Lab67_Check se comprobó la apertura de la vista principal y la segunda vista, y se corrigió una colisión entre las acciones. El widget final mostró una oportunidad de ejemplo local, abrió la lista y se actualizó al quitarla y volverla a guardar. Las capturas se guardaron en `evidencias/emulador/` y los tres videos en `videos/`.
 
-Pendiente: iniciar el emulador, comprobar ambos widgets y sus acciones, tomar capturas y grabar los videos; recibir las capturas de código del alumno; completar y revisar el informe. No se ha creado ni publicado un repositorio remoto.
+Pendiente: recibir las capturas de código del alumno; completar y revisar el informe y convertirlo a PDF. No se ha creado ni publicado un repositorio remoto ni se han activado enlaces públicos para los videos.

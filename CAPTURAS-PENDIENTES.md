@@ -12,4 +12,4 @@ El alumno tomará las capturas de código en Android Studio. Cada imagen debe mo
 8. `res/xml/saved_widget_info.xml`: metadatos del widget personalizado.
 9. `DemoSavedStore.kt` y `SavedActivity.kt`: estado del ejemplo y actualización del widget; dividir las capturas para conservar legibilidad.
 
-Las capturas del emulador y dos videos serán tomados por el asistente después de comprobar la app: parte guiada, navegación a otra vista y widget personalizado con su cambio de estado. La grabación no está realizada todavía.
+Las capturas del emulador y tres videos ya se realizaron: parte guiada, navegación a otra vista y widget personalizado con su cambio de estado. Queda pendiente incorporar todas las evidencias al informe.

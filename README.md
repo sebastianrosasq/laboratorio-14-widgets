@@ -11,4 +11,4 @@ El ejemplo de oportunidades usa datos locales de demostración. No está conecta
 - `SavedOpportunitiesWidget` y `SavedActivity`: widget personalizado y pantalla con un ejemplo que puede guardarse o retirarse.
 - `DemoSavedStore`: almacenamiento local del estado del ejemplo.
 
-La versión guiada está identificada por el tag `guiada`. Los videos y las evidencias se añadirán después de comprobar el funcionamiento en el emulador.
+La versión guiada está identificada por el tag `guiada`. En la carpeta `videos/` se encuentran las grabaciones del widget guiado, la segunda vista y el widget personalizado.
