@@ -18,7 +18,19 @@ def adb(*args, **kwargs):
     return subprocess.run([ADB, "-s", "emulator-5554", *args], check=True, **kwargs)
 
 
-for command in sys.argv[1:]:
+def commands():
+    if sys.argv[1:] != ["--interactive"]:
+        yield from sys.argv[1:]
+        return
+    print("Sesión de emulador lista", flush=True)
+    for line in sys.stdin:
+        if line.strip() == "exit":
+            return
+        yield from line.split()
+        print("Acciones terminadas", flush=True)
+
+
+for command in commands():
     action, _, value = command.partition(":")
     if action == "shot":
         result = adb("exec-out", "screencap", "-p", stdout=subprocess.PIPE)
@@ -38,9 +50,14 @@ for command in sys.argv[1:]:
         time.sleep(float(value))
     elif action == "start":
         adb("shell", "am", "start", "-n", value)
+    elif action == "stop":
+        adb("shell", "am", "force-stop", value)
+    elif action == "top":
+        result = adb("shell", "dumpsys", "activity", "activities", stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+        print("\n".join(line.strip() for line in result.stdout.splitlines() if "topResumedActivity" in line))
     elif action == "record":
         recording_name, seconds = value.split(",")
-        recording = subprocess.Popen([ADB, "-s", "emulator-5554", "shell", "screenrecord", "--time-limit", seconds, "/sdcard/" + recording_name + ".mp4"])
+        recording = subprocess.Popen([ADB, "-s", "emulator-5554", "shell", "screenrecord", "--time-limit", seconds, "/sdcard/" + recording_name + ".mp4"], stdin=subprocess.DEVNULL)
         time.sleep(2)
     elif action == "finish":
         if recording is None:
@@ -50,5 +67,7 @@ for command in sys.argv[1:]:
             raise RuntimeError("Falló la grabación del emulador")
         adb("pull", "/sdcard/" + recording_name + ".mp4", str(VIDEOS / (recording_name + ".mp4")))
         print("Video:", recording_name)
+    elif action == "pull":
+        adb("pull", "/sdcard/" + value + ".mp4", str(VIDEOS / (value + ".mp4")))
     else:
         raise ValueError("Acción no reconocida: " + command)
