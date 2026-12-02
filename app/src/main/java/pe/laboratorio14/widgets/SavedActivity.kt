@@ -16,7 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.glance.appwidget.updateAll
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -37,7 +38,15 @@ class SavedActivity : ComponentActivity() {
                     Button(onClick = {
                         saved = !saved
                         store.setSaved(saved)
-                        scope.launch { SavedOpportunitiesWidget().updateAll(applicationContext) }
+                        val currentValue = saved
+                        scope.launch {
+                            val widget = SavedOpportunitiesWidget()
+                            val ids = GlanceAppWidgetManager(applicationContext).getGlanceIds(SavedOpportunitiesWidget::class.java)
+                            ids.forEach { id ->
+                                updateAppWidgetState(applicationContext, id) { it[savedExampleKey] = currentValue }
+                                widget.update(applicationContext, id)
+                            }
+                        }
                     }) { Text(if (saved) "Quitar de guardadas" else "Guardar ejemplo") }
                     Button(onClick = ::finish) { Text("Volver") }
                 }

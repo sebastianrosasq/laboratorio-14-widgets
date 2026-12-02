@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.glance.Button
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
@@ -20,11 +22,17 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import androidx.glance.currentState
+
+val savedExampleKey = booleanPreferencesKey("saved_example")
 
 class SavedOpportunitiesWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val saved = DemoSavedStore(context).isSaved()
-        provideContent { SavedWidgetContent(saved) }
+        provideContent {
+            val preferences = currentState<Preferences>()
+            SavedWidgetContent(preferences[savedExampleKey] ?: saved)
+        }
     }
 }
 
