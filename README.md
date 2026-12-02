@@ -12,3 +12,11 @@ El ejemplo de oportunidades usa datos locales de demostración. No está conecta
 - `DemoSavedStore`: almacenamiento local del estado del ejemplo.
 
 La versión guiada está identificada por el tag `guiada`. En la carpeta `videos/` se encuentran las grabaciones del widget guiado, la segunda vista y el widget personalizado.
+
+Galería de videos: https://sebastianrosasq.github.io/laboratorio-14-widgets/
+
+Descargas directas:
+
+- [Widget guiado](https://raw.githubusercontent.com/sebastianrosasq/laboratorio-14-widgets/codex/lab14/videos/01_widget_guiado.mp4)
+- [Otra vista](https://raw.githubusercontent.com/sebastianrosasq/laboratorio-14-widgets/codex/lab14/videos/02_otra_vista.mp4)
+- [Widget de guardadas](https://raw.githubusercontent.com/sebastianrosasq/laboratorio-14-widgets/codex/lab14/videos/03_widget_guardadas.mp4)

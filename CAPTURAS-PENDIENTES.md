@@ -1,4 +1,6 @@
-# Capturas y videos pendientes
+# Capturas y videos completados
+
+Todas las capturas solicitadas se recibieron, revisaron e incorporaron al informe final. La lista siguiente conserva el inventario utilizado. Los originales y reemplazos se mantienen en evidencias/codigo, fuera de Git.
 
 El alumno tomará las capturas de código en Android Studio. Cada imagen debe mostrar el archivo y el fragmento indicado, sin paneles ni bordes de otras aplicaciones.
 
@@ -12,4 +14,4 @@ El alumno tomará las capturas de código en Android Studio. Cada imagen debe mo
 8. `res/xml/saved_widget_info.xml`: metadatos del widget personalizado.
 9. `DemoSavedStore.kt` y `SavedActivity.kt`: estado del ejemplo y actualización del widget; dividir las capturas para conservar legibilidad.
 
-Las capturas del emulador y tres videos ya se realizaron: parte guiada, navegación a otra vista y widget personalizado con su cambio de estado. Queda pendiente incorporar todas las evidencias al informe.
+Las capturas del emulador y tres videos ya se realizaron: parte guiada, navegación a otra vista y widget personalizado con su cambio de estado. El informe final incluye 13 capturas de código y 7 del emulador, con enlaces a las grabaciones.

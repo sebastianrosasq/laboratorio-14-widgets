@@ -18,8 +18,12 @@ La parte guiada y la versión ampliada compilaron con `assembleDebug`. La parte 
 
 La versión ampliada incluye dos vistas y dos widgets. En el emulador Lab67_Check se comprobó la apertura de la vista principal y la segunda vista, y se corrigió una colisión entre las acciones. El widget final mostró una oportunidad de ejemplo local, abrió la lista y se actualizó al quitarla y volverla a guardar. Las capturas se guardaron en `evidencias/emulador/` y los tres videos en `videos/`.
 
-Se recibieron y conservaron 13 capturas de código. La revisión está en `evidencias/REVISION-CAPTURAS.md`: siete utilizables, una duplicada y cuatro grupos por repetir o mejorar (manifest, XML del layout, widget personalizado y SavedActivity).
+Se recibieron todas las correcciones de capturas, incluidas las dos del widget con ColorProvider corregido. Se conservaron 20 imágenes del alumno y 30 del emulador; se seleccionaron 13 de código y 7 del emulador para el informe. `assembleDebug lintDebug` terminó correctamente: 0 errores y 8 advertencias; no aparece RestrictedApi. No se ejecutaron pruebas unitarias ni recorridos nuevos de emulador por el último ajuste.
 
-Se recibieron las correcciones del manifest, el layout XML y SavedActivity y son utilizables. Se sustituyó la sobrecarga restringida de ColorProvider por la API pública de colores de día/noche con los mismos valores. `assembleDebug lintDebug` terminó correctamente: 0 errores y 8 advertencias; no aparece RestrictedApi. No se ejecutaron pruebas unitarias ni recorridos nuevos de emulador por este ajuste. Falta repetir solo la captura de SavedOpportunitiesWidget; puede dividirse en dos para conservar legibilidad.
+## Cierre del laboratorio
 
-Pendiente: completar y revisar el informe y convertirlo a PDF. No se ha creado ni publicado un repositorio remoto ni se han activado enlaces públicos para los videos.
+Informe Word y PDF de 16 páginas completados sobre la guía original y revisados visualmente. Incluyen 20 capturas, reflexiones, uso honesto de IA y enlaces clicables a los tres videos. Se entregaron en el Escritorio y en `moviles/informes/Lab14/`. Grupo se dejó vacío porque no se proporcionó.
+
+El usuario autorizó terminar también la publicación. Repositorio público: https://github.com/sebastianrosasq/laboratorio-14-widgets . Se publicó la rama codex/lab14 y el tag guiada, sin push a main. GitHub Pages se activó con estado built en https://sebastianrosasq.github.io/laboratorio-14-widgets/ . La conexión a Pages no respondió desde esta red; los tres enlaces de descarga raw respondieron HTTP 200 y están en el informe como respaldo. No afirmar reproducción en Pages comprobada localmente.
+
+El widget final es una demostración local inspirada en TuEmpuje. La referencia de Figma no estuvo accesible; se conservó en la guía y se utilizó como apoyo la documentación oficial de diseño de widgets de Android. El proyecto real de TuEmpuje no fue modificado.
