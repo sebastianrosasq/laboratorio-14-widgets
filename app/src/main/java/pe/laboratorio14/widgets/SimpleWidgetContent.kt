@@ -34,6 +34,7 @@ private fun WidgetContent() {
         Text("¿A dónde quieres dirigirte?", modifier = GlanceModifier.padding(12.dp))
         Row(horizontalAlignment = Alignment.Horizontal.CenterHorizontally) {
             Button("Página principal", onClick = actionStartActivity<MainActivity>())
+            Button("Otra vista", onClick = actionStartActivity<DetailsActivity>())
         }
     }
 }
