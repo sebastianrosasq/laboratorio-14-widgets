@@ -21,10 +21,12 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
+import androidx.glance.color.ColorProvider
 import androidx.glance.currentState
 
 val savedExampleKey = booleanPreferencesKey("saved_example")
+
+private fun widgetColor(color: Color) = ColorProvider(day = color, night = color)
 
 class SavedOpportunitiesWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -39,13 +41,28 @@ class SavedOpportunitiesWidget : GlanceAppWidget() {
 @Composable
 private fun SavedWidgetContent(saved: Boolean) {
     Column(
-        modifier = GlanceModifier.fillMaxSize().background(ColorProvider(Color(0xFF12352F))).padding(16.dp),
+        modifier = GlanceModifier.fillMaxSize()
+            .background(widgetColor(Color(0xFF12352F)))
+            .padding(16.dp),
         verticalAlignment = Alignment.Vertical.CenterVertically,
         horizontalAlignment = Alignment.Horizontal.Start,
     ) {
-        Text("TUEMPUJE · GUARDADAS", style = TextStyle(color = ColorProvider(Color(0xFF8AD5C9)), fontWeight = FontWeight.Bold))
-        Text(if (saved) "Apoyo en librería · Arequipa" else "Sin oportunidades guardadas", style = TextStyle(color = ColorProvider(Color.White)), maxLines = 2)
-        Text("Ejemplo de laboratorio", style = TextStyle(color = ColorProvider(Color(0xFFB7D9D1))))
+        Text(
+            "TUEMPUJE · GUARDADAS",
+            style = TextStyle(
+                color = widgetColor(Color(0xFF8AD5C9)),
+                fontWeight = FontWeight.Bold,
+            ),
+        )
+        Text(
+            if (saved) "Apoyo en librería · Arequipa" else "Sin oportunidades guardadas",
+            style = TextStyle(color = widgetColor(Color.White)),
+            maxLines = 2,
+        )
+        Text(
+            "Ejemplo de laboratorio",
+            style = TextStyle(color = widgetColor(Color(0xFFB7D9D1))),
+        )
         Button("Ver guardadas", onClick = actionStartActivity<SavedActivity>())
     }
 }
